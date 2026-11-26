@@ -1,0 +1,1494 @@
+/* ==========================================================================
+   OzimizStroy — Luxury Jewelry Storefront
+   Header.css: Glassmorphic sticky navigation, mega-menu, command search,
+   boutique popovers, mobile drawer, and dark/light theme tokens.
+   ========================================================================== */
+
+:root {
+  --oz-bg: #0b0a09;
+  --oz-surface: #141210;
+  --oz-surface-elevated: #1c1916;
+  --oz-surface-glass: rgba(16, 14, 12, 0.84);
+  --oz-border: rgba(212, 175, 55, 0.18);
+  --oz-border-strong: rgba(212, 175, 55, 0.42);
+  --oz-gold: #d4af37;
+  --oz-gold-light: #f3dc8a;
+  --oz-gold-dark: #9e7818;
+  --oz-text: #f7f3eb;
+  --oz-text-muted: #b5ab99;
+  --oz-text-dim: #7f7667;
+  --oz-danger: #e26d5c;
+  --oz-success: #52b788;
+  --oz-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --oz-shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.16);
+  --oz-radius-sm: 8px;
+  --oz-radius-md: 14px;
+  --oz-radius-lg: 20px;
+  --oz-font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --oz-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.oz-header--light {
+  --oz-bg: #faf7f2;
+  --oz-surface: #ffffff;
+  --oz-surface-elevated: #f3ede2;
+  --oz-surface-glass: rgba(255, 252, 246, 0.88);
+  --oz-border: rgba(158, 120, 24, 0.2);
+  --oz-border-strong: rgba(158, 120, 24, 0.45);
+  --oz-text: #1c1814;
+  --oz-text-muted: #5c5346;
+  --oz-text-dim: #8c8170;
+  --oz-shadow-lg: 0 24px 56px rgba(28, 24, 20, 0.14);
+  --oz-shadow-gold: 0 10px 26px rgba(182, 141, 44, 0.15);
+}
+
+.oz-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  font-family: var(--oz-font-sans);
+  color: var(--oz-text);
+  background: transparent;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.oz-header button,
+.oz-header input {
+  font-family: inherit;
+}
+
+.oz-container {
+  width: min(1360px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   1. Top Announcement Ticker Bar
+   -------------------------------------------------------------------------- */
+.oz-announcement-bar {
+  background: linear-gradient(90deg, #1b150c 0%, #2b2111 50%, #1b150c 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  color: #f7f3eb;
+  overflow: hidden;
+}
+
+.oz-header--light .oz-announcement-bar {
+  background: linear-gradient(90deg, #221b11 0%, #342816 50%, #221b11 100%);
+}
+
+.oz-announcement-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding-block: 6px;
+}
+
+.oz-ticker-stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.oz-ticker-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.oz-ticker-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--oz-gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.oz-ticker-text {
+  color: #ebe3d3;
+}
+
+.oz-ticker-cta {
+  background: none;
+  border: none;
+  color: var(--oz-gold-light);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.oz-ticker-cta:hover {
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.oz-ticker-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.oz-ticker-nav,
+.oz-ticker-close {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #c9beab;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.oz-ticker-close svg {
+  width: 13px;
+  height: 13px;
+}
+
+.oz-ticker-nav:hover,
+.oz-ticker-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   2. Utility Bar
+   -------------------------------------------------------------------------- */
+.oz-utility-bar {
+  background: var(--oz-bg);
+  border-bottom: 1px solid var(--oz-border);
+  font-size: 12px;
+  transition: max-height 0.28s ease, opacity 0.28s ease;
+}
+
+.oz-header--scrolled .oz-utility-bar {
+  display: none;
+}
+
+.oz-utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+}
+
+.oz-utility-left,
+.oz-utility-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.oz-utility-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--oz-text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.oz-utility-btn:hover,
+.oz-utility-btn.is-active {
+  color: var(--oz-gold-light);
+  background: rgba(212, 175, 55, 0.08);
+  border-color: var(--oz-border);
+}
+
+.oz-header--light .oz-utility-btn:hover,
+.oz-header--light .oz-utility-btn.is-active {
+  color: var(--oz-gold-dark);
+}
+
+.oz-icon-sm {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+}
+
+.oz-icon-sm svg,
+.oz-icon-md svg {
+  width: 100%;
+  height: 100%;
+}
+
+.oz-icon-md {
+  width: 17px;
+  height: 17px;
+  display: inline-flex;
+}
+
+.oz-chevron-xs {
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+}
+
+.oz-copied-tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(82, 183, 136, 0.16);
+  color: var(--oz-success);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.oz-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--oz-surface);
+  border: 1px solid var(--oz-border);
+}
+
+.oz-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--oz-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.oz-seg-btn.is-active {
+  background: linear-gradient(135deg, var(--oz-gold-light), var(--oz-gold));
+  color: #16120b;
+}
+
+.oz-theme-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--oz-border);
+  background: var(--oz-surface);
+  color: var(--oz-gold);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.oz-theme-toggle:hover {
+  transform: rotate(15deg);
+  border-color: var(--oz-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   3. Main Sticky Navigation Bar
+   -------------------------------------------------------------------------- */
+.oz-main-nav-wrap {
+  position: relative;
+  background: var(--oz-surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--oz-border);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.oz-header--scrolled .oz-main-nav-wrap {
+  box-shadow: var(--oz-shadow-lg);
+}
+
+.oz-main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: 76px;
+  transition: height 0.25s ease;
+}
+
+.oz-header--scrolled .oz-main-nav {
+  height: 66px;
+}
+
+.oz-mobile-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-border);
+  background: var(--oz-surface);
+  color: var(--oz-text);
+  place-items: center;
+  cursor: pointer;
+}
+
+.oz-mobile-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Brand Lockup */
+.oz-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.oz-brand-svg {
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.28));
+}
+
+.oz-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.oz-brand-name {
+  font-family: var(--oz-font-display);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--oz-text);
+}
+
+.oz-brand-name span {
+  background: linear-gradient(135deg, #f9e8a8 0%, #d4af37 55%, #b38418 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.oz-brand-sub {
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  color: var(--oz-text-dim);
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+/* Desktop Navigation */
+.oz-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.oz-nav-item {
+  position: relative;
+}
+
+.oz-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 13px;
+  border: none;
+  background: transparent;
+  color: var(--oz-text-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.oz-nav-link:hover,
+.oz-nav-link.is-active {
+  color: var(--oz-text);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.oz-nav-caret {
+  width: 13px;
+  height: 13px;
+  display: inline-flex;
+  transition: transform 0.22s ease;
+  opacity: 0.7;
+}
+
+.oz-nav-caret.is-rotated {
+  transform: rotate(180deg);
+  opacity: 1;
+  color: var(--oz-gold);
+}
+
+.oz-nav-underline {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--oz-gold), transparent);
+}
+
+/* Action Cluster */
+.oz-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oz-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--oz-border);
+  background: var(--oz-surface);
+  color: var(--oz-text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.oz-search-trigger:hover {
+  border-color: var(--oz-border-strong);
+  color: var(--oz-text);
+  box-shadow: var(--oz-shadow-gold);
+}
+
+.oz-search-placeholder {
+  font-size: 12.5px;
+  color: var(--oz-text-dim);
+  white-space: nowrap;
+}
+
+.oz-kbd {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--oz-surface-elevated);
+  border: 1px solid var(--oz-border);
+  color: var(--oz-text-muted);
+}
+
+.oz-icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--oz-border);
+  background: var(--oz-surface);
+  color: var(--oz-text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.oz-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.oz-icon-btn:hover,
+.oz-icon-btn.is-active {
+  border-color: var(--oz-border-strong);
+  color: var(--oz-gold);
+}
+
+.oz-dot-ping {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--oz-gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+}
+
+.oz-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--oz-danger);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--oz-surface);
+}
+
+.oz-badge--gold {
+  background: linear-gradient(135deg, #f6e095, #d4af37);
+  color: #151109;
+}
+
+.oz-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 14px 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--oz-border-strong);
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.05));
+  color: var(--oz-text);
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.oz-cart-btn:hover {
+  box-shadow: var(--oz-shadow-gold);
+  border-color: var(--oz-gold);
+}
+
+.oz-cart-icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--oz-gold);
+}
+
+.oz-cart-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.oz-cart-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.oz-cart-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--oz-text-dim);
+  font-weight: 600;
+}
+
+.oz-cart-total {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--oz-text);
+  white-space: nowrap;
+}
+
+/* Scroll Progress Line */
+.oz-scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #9c7316, #f7e39c, #d4af37);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Popovers (Boutiques, Notifications, VIP Account)
+   -------------------------------------------------------------------------- */
+.oz-popover-anchor {
+  position: relative;
+}
+
+.oz-popover-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 320px;
+  padding: 16px;
+  border-radius: var(--oz-radius-md);
+  background: var(--oz-surface);
+  border: 1px solid var(--oz-border-strong);
+  box-shadow: var(--oz-shadow-lg);
+  z-index: 1100;
+}
+
+.oz-boutiques-popover {
+  left: 0;
+  right: auto;
+  width: 340px;
+}
+
+.oz-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--oz-border);
+}
+
+.oz-popover-header h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.oz-status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(82, 183, 136, 0.16);
+  color: var(--oz-success);
+}
+
+.oz-text-action {
+  background: none;
+  border: none;
+  color: var(--oz-gold);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.oz-boutique-list,
+.oz-notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oz-boutique-item,
+.oz-notif-item {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--oz-surface-elevated);
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.oz-boutique-item:hover,
+.oz-notif-item:hover {
+  border-color: var(--oz-border);
+}
+
+.oz-boutique-city {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--oz-gold-light);
+}
+
+.oz-header--light .oz-boutique-city {
+  color: var(--oz-gold-dark);
+}
+
+.oz-boutique-addr {
+  font-size: 12px;
+  color: var(--oz-text);
+  margin: 3px 0;
+}
+
+.oz-boutique-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--oz-text-dim);
+}
+
+.oz-notif-item.is-unread {
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.oz-notif-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.oz-unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--oz-gold);
+  flex-shrink: 0;
+}
+
+.oz-notif-item p {
+  margin: 4px 0;
+  font-size: 11.5px;
+  color: var(--oz-text-muted);
+  line-height: 1.45;
+}
+
+.oz-notif-time {
+  font-size: 10.5px;
+  color: var(--oz-text-dim);
+}
+
+.oz-account-popover {
+  width: 270px;
+}
+
+.oz-account-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--oz-border);
+}
+
+.oz-account-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: var(--oz-font-display);
+  font-weight: 700;
+  font-size: 18px;
+  background: linear-gradient(135deg, #f6e095, #b68d2c);
+  color: #16120a;
+}
+
+.oz-account-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.oz-account-tier {
+  font-size: 11.5px;
+  color: var(--oz-gold);
+}
+
+.oz-account-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oz-account-links button {
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--oz-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.oz-account-links button:hover {
+  background: var(--oz-surface-elevated);
+  color: var(--oz-text);
+}
+
+/* --------------------------------------------------------------------------
+   5. Desktop Mega-Menu
+   -------------------------------------------------------------------------- */
+.oz-mega-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--oz-surface);
+  border-bottom: 1px solid var(--oz-border-strong);
+  box-shadow: var(--oz-shadow-lg);
+  padding: 28px 0 32px;
+  z-index: 990;
+}
+
+.oz-mega-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr 290px;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.oz-mega-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 20px;
+  border-right: 1px solid var(--oz-border);
+}
+
+.oz-mega-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oz-gold);
+}
+
+.oz-mega-eyebrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.oz-mega-intro h3 {
+  font-family: var(--oz-font-display);
+  font-size: 28px;
+  margin: 10px 0 8px;
+  font-weight: 600;
+}
+
+.oz-mega-intro p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--oz-text-muted);
+}
+
+.oz-mega-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-border-strong);
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--oz-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.oz-mega-all-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.oz-mega-all-btn:hover {
+  background: rgba(212, 175, 55, 0.18);
+  transform: translateX(3px);
+}
+
+.oz-mega-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.oz-mega-col h5 {
+  margin: 0 0 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--oz-text-dim);
+}
+
+.oz-mega-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oz-mega-col button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--oz-text-muted);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
+}
+
+.oz-mega-col button:hover {
+  background: var(--oz-surface-elevated);
+  color: var(--oz-text);
+  padding-left: 14px;
+}
+
+.oz-mega-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--oz-gold-light);
+}
+
+.oz-header--light .oz-mega-tag {
+  color: var(--oz-gold-dark);
+}
+
+/* Mega-menu Featured Jewelry Showcase Card */
+.oz-mega-feature {
+  position: relative;
+  padding: 18px;
+  border-radius: var(--oz-radius-md);
+  border: 1px solid var(--oz-border-strong);
+  background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.2), transparent 65%),
+    var(--oz-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.oz-feature-badge {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f6e095, #d4af37);
+  color: #16120b;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.oz-feature-visual {
+  position: relative;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  margin-block: 6px;
+}
+
+.oz-gem-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 0 28px rgba(212, 175, 55, 0.25);
+  animation: ozPulseRing 3.6s ease-in-out infinite;
+}
+
+.oz-gem-core {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #ffffff 0%, #f5dc8b 45%, #b88a1e 100%);
+  box-shadow: 0 0 18px rgba(247, 227, 156, 0.55);
+}
+
+@keyframes ozPulseRing {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.oz-feature-body h4 {
+  margin: 0 0 4px;
+  font-family: var(--oz-font-display);
+  font-size: 18px;
+}
+
+.oz-feature-body p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--oz-text-muted);
+}
+
+.oz-feature-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--oz-border);
+}
+
+.oz-feature-price {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--oz-gold-light);
+}
+
+.oz-header--light .oz-feature-price {
+  color: var(--oz-gold-dark);
+}
+
+.oz-feature-footer button {
+  border: none;
+  background: transparent;
+  color: var(--oz-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   6. Live Command Search Overlay
+   -------------------------------------------------------------------------- */
+.oz-search-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 5, 4, 0.76);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 72px 16px 24px;
+  z-index: 1200;
+}
+
+.oz-search-modal {
+  width: min(760px, 100%);
+  background: var(--oz-surface);
+  border: 1px solid var(--oz-border-strong);
+  border-radius: var(--oz-radius-lg);
+  box-shadow: var(--oz-shadow-lg);
+  overflow: hidden;
+}
+
+.oz-search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--oz-border);
+  background: var(--oz-surface-elevated);
+}
+
+.oz-search-icon-lg {
+  width: 20px;
+  height: 20px;
+  color: var(--oz-gold);
+  flex-shrink: 0;
+}
+
+.oz-search-icon-lg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.oz-search-form input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--oz-text);
+  font-size: 15px;
+}
+
+.oz-search-form input::placeholder {
+  color: var(--oz-text-dim);
+}
+
+.oz-search-clear,
+.oz-search-esc {
+  border: 1px solid var(--oz-border);
+  background: var(--oz-surface);
+  color: var(--oz-text-muted);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oz-search-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.oz-search-chips-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oz-chip-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oz-chip-label {
+  font-size: 11.5px;
+  color: var(--oz-text-dim);
+  margin-right: 4px;
+}
+
+.oz-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--oz-border);
+  background: var(--oz-surface-elevated);
+  color: var(--oz-text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.oz-chip:hover {
+  border-color: var(--oz-border-strong);
+  color: var(--oz-text);
+}
+
+.oz-chip--gold {
+  border-color: rgba(212, 175, 55, 0.3);
+  color: var(--oz-gold-light);
+}
+
+.oz-header--light .oz-chip--gold {
+  color: var(--oz-gold-dark);
+}
+
+.oz-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--oz-text-dim);
+  font-weight: 600;
+}
+
+.oz-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.oz-result-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--oz-border);
+  background: var(--oz-surface-elevated);
+  color: var(--oz-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.oz-result-card:hover {
+  border-color: var(--oz-gold);
+}
+
+.oz-result-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--oz-gold);
+  flex-shrink: 0;
+}
+
+.oz-result-thumb svg {
+  width: 18px;
+  height: 18px;
+}
+
+.oz-result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.oz-result-title {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oz-result-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--oz-text-muted);
+}
+
+.oz-result-meta strong {
+  color: var(--oz-gold-light);
+}
+
+.oz-header--light .oz-result-meta strong {
+  color: var(--oz-gold-dark);
+}
+
+.oz-result-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--oz-gold);
+}
+
+.oz-search-empty {
+  padding: 24px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px dashed var(--oz-border);
+  color: var(--oz-text-muted);
+  font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Mobile & Tablet Drawer
+   -------------------------------------------------------------------------- */
+.oz-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(5px);
+  z-index: 1300;
+  display: flex;
+}
+
+.oz-mobile-drawer {
+  width: min(370px, 88vw);
+  height: 100%;
+  background: var(--oz-surface);
+  border-right: 1px solid var(--oz-border-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.oz-mobile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--oz-border);
+}
+
+.oz-mobile-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oz-mobile-all-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--oz-border-strong);
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--oz-text);
+  font-weight: 700;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.oz-mobile-acc {
+  border: 1px solid var(--oz-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--oz-surface-elevated);
+}
+
+.oz-mobile-acc-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border: none;
+  background: transparent;
+  color: var(--oz-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.oz-mobile-acc-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px 10px;
+  overflow: hidden;
+}
+
+.oz-mobile-sublink {
+  text-align: left;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--oz-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.oz-mobile-sublink:hover {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--oz-text);
+}
+
+.oz-mobile-prefs {
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--oz-border);
+  background: var(--oz-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oz-mobile-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--oz-text-muted);
+}
+
+.oz-mobile-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oz-mobile-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #f6e095, #c89d28);
+  color: #151109;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oz-mobile-cta svg {
+  width: 17px;
+  height: 17px;
+}
+
+.oz-mobile-phone {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--oz-text-dim);
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .oz-desktop-nav {
+    display: none;
+  }
+
+  .oz-mobile-toggle {
+    display: grid;
+  }
+
+  .oz-mega-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .oz-utility-bar {
+    display: none;
+  }
+
+  .oz-search-placeholder,
+  .oz-kbd,
+  .oz-cart-meta {
+    display: none;
+  }
+
+  .oz-search-trigger {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .oz-cart-btn {
+    padding: 0 11px;
+  }
+
+  .oz-results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .oz-hide-xs {
+    display: none;
+  }
+
+  .oz-brand-name {
+    font-size: 19px;
+  }
+
+  .oz-brand-sub {
+    display: none;
+  }
+
+  .oz-ticker-text {
+    font-size: 11.5px;
+  }
+}
+

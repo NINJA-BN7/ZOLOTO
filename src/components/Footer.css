@@ -1,0 +1,760 @@
+/* ==========================================================================
+   OzimizStroy — Luxury Jewelry Storefront
+   Footer.css: Trust pillars, VIP Club newsletter, live metal spot rates,
+   interactive showroom locator, payment pills, and dark/light theme support.
+   ========================================================================== */
+
+.oz-footer {
+  --oz-f-bg: #090807;
+  --oz-f-surface: #13110e;
+  --oz-f-elevated: #1b1814;
+  --oz-f-border: rgba(212, 175, 55, 0.18);
+  --oz-f-border-strong: rgba(212, 175, 55, 0.42);
+  --oz-f-gold: #d4af37;
+  --oz-f-gold-soft: #f5df90;
+  --oz-f-text: #f7f3eb;
+  --oz-f-muted: #b5ab99;
+  --oz-f-dim: #7f7667;
+
+  position: relative;
+  background: var(--oz-f-bg);
+  color: var(--oz-f-text);
+  border-top: 1px solid var(--oz-f-border);
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+}
+
+.oz-footer--light {
+  --oz-f-bg: #f3ede2;
+  --oz-f-surface: #ffffff;
+  --oz-f-elevated: #faf6ee;
+  --oz-f-border: rgba(162, 124, 30, 0.2);
+  --oz-f-border-strong: rgba(162, 124, 30, 0.45);
+  --oz-f-gold: #b88b1d;
+  --oz-f-gold-soft: #8f6910;
+  --oz-f-text: #1c1814;
+  --oz-f-muted: #5c5346;
+  --oz-f-dim: #8a7f6f;
+}
+
+.oz-footer-container {
+  width: min(1360px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   1. Trust Pillars Band
+   -------------------------------------------------------------------------- */
+.oz-footer-trust {
+  padding: 42px 0;
+  border-bottom: 1px solid var(--oz-f-border);
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.04) 0%, transparent 100%);
+}
+
+.oz-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.oz-trust-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--oz-f-surface);
+  border: 1px solid var(--oz-f-border);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.oz-trust-card:hover {
+  border-color: var(--oz-f-border-strong);
+  transform: translateY(-2px);
+}
+
+.oz-trust-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: var(--oz-f-gold-soft);
+  flex-shrink: 0;
+}
+
+.oz-trust-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.oz-trust-card h4 {
+  margin: 0 0 5px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.oz-trust-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--oz-f-muted);
+}
+
+/* --------------------------------------------------------------------------
+   2. VIP Club & Live Spot Rates
+   -------------------------------------------------------------------------- */
+.oz-footer-vip {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--oz-f-border);
+}
+
+.oz-vip-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.oz-vip-card,
+.oz-spot-card {
+  padding: 28px;
+  border-radius: 22px;
+  background: var(--oz-f-surface);
+  border: 1px solid var(--oz-f-border-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.oz-vip-card {
+  background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.14), transparent 60%),
+    var(--oz-f-surface);
+}
+
+.oz-vip-eyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--oz-f-gold);
+  margin-bottom: 8px;
+}
+
+.oz-vip-card h3 {
+  margin: 0 0 10px;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: 28px;
+  line-height: 1.22;
+}
+
+.oz-vip-card p {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--oz-f-muted);
+  max-width: 560px;
+}
+
+.oz-vip-input-wrap {
+  display: flex;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--oz-f-elevated);
+  border: 1px solid var(--oz-f-border);
+}
+
+.oz-vip-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px 12px;
+  color: var(--oz-f-text);
+  font-size: 13.5px;
+}
+
+.oz-vip-input-wrap input::placeholder {
+  color: var(--oz-f-dim);
+}
+
+.oz-vip-input-wrap button {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 22px;
+  background: linear-gradient(135deg, #f6e095 0%, #d4af37 55%, #b1841b 100%);
+  color: #161209;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.oz-vip-error {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #eb6f63;
+}
+
+.oz-vip-success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(82, 183, 136, 0.12);
+  border: 1px solid rgba(82, 183, 136, 0.35);
+}
+
+.oz-vip-success strong {
+  display: block;
+  font-size: 13.5px;
+  color: #7ee2b0;
+}
+
+.oz-footer--light .oz-vip-success strong {
+  color: #1e7c4d;
+}
+
+.oz-vip-success span {
+  font-size: 12px;
+  color: var(--oz-f-muted);
+}
+
+.oz-promo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--oz-f-gold);
+  background: var(--oz-f-elevated);
+  color: var(--oz-f-text);
+  cursor: pointer;
+}
+
+.oz-promo-pill code {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--oz-f-gold-soft);
+}
+
+/* Spot Rates Card */
+.oz-spot-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.oz-spot-header h4 {
+  margin: 0;
+  font-size: 18px;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.oz-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(82, 183, 136, 0.14);
+  color: #6bd49c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.oz-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #52b788;
+  animation: ozLivePulse 1.8s infinite;
+}
+
+@keyframes ozLivePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.3);
+  }
+}
+
+.oz-spot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oz-spot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--oz-f-elevated);
+  border: 1px solid var(--oz-f-border);
+}
+
+.oz-spot-metal {
+  font-size: 13px;
+  color: var(--oz-f-muted);
+}
+
+.oz-spot-val {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oz-spot-val strong {
+  font-size: 13px;
+  color: var(--oz-f-text);
+}
+
+.oz-spot-change {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6bd49c;
+}
+
+.oz-spot-footnote {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  color: var(--oz-f-dim);
+}
+
+/* --------------------------------------------------------------------------
+   3. Main Links & Showroom Locator
+   -------------------------------------------------------------------------- */
+.oz-footer-main {
+  padding: 54px 0;
+  border-bottom: 1px solid var(--oz-f-border);
+}
+
+.oz-main-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.75fr 0.75fr 1.25fr;
+  gap: 32px;
+}
+
+.oz-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.oz-footer-emblem {
+  width: 38px;
+  height: 38px;
+}
+
+.oz-footer-emblem svg {
+  width: 100%;
+  height: 100%;
+}
+
+.oz-footer-wordmark {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.oz-footer-wordmark span {
+  color: var(--oz-f-gold);
+}
+
+.oz-footer-sub {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: var(--oz-f-dim);
+  font-weight: 600;
+}
+
+.oz-footer-desc {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--oz-f-muted);
+}
+
+.oz-footer-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oz-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-f-border);
+  background: var(--oz-f-surface);
+  color: var(--oz-f-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.oz-social-btn small {
+  color: var(--oz-f-gold-soft);
+  font-weight: 500;
+}
+
+.oz-social-btn:hover {
+  border-color: var(--oz-f-gold);
+  transform: translateX(3px);
+}
+
+.oz-footer-links-col h5 {
+  margin: 0 0 16px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--oz-f-gold-soft);
+}
+
+.oz-footer-links-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oz-footer-links-col button {
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--oz-f-muted);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.oz-footer-links-col button:hover {
+  color: var(--oz-f-text);
+  transform: translateX(4px);
+}
+
+/* Interactive Showroom Card */
+.oz-footer-showroom-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oz-showroom-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oz-sr-tab {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--oz-f-border);
+  background: var(--oz-f-surface);
+  color: var(--oz-f-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.oz-sr-tab.is-active {
+  background: linear-gradient(135deg, #f6e095, #d4af37);
+  border-color: transparent;
+  color: #161209;
+}
+
+.oz-sr-card {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--oz-f-surface);
+  border: 1px solid var(--oz-f-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oz-sr-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.oz-sr-district {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--oz-f-gold);
+  font-weight: 700;
+}
+
+.oz-sr-top h4 {
+  margin: 2px 0 0;
+  font-size: 16px;
+}
+
+.oz-sr-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(82, 183, 136, 0.16);
+  color: #6bd49c;
+}
+
+.oz-sr-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--oz-f-muted);
+}
+
+.oz-sr-info > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oz-sr-info svg {
+  width: 15px;
+  height: 15px;
+  color: var(--oz-f-gold);
+  flex-shrink: 0;
+}
+
+.oz-sr-hours {
+  font-size: 12px;
+  color: var(--oz-f-dim);
+}
+
+.oz-sr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oz-sr-tags span {
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--oz-f-elevated);
+  border: 1px solid var(--oz-f-border);
+  color: var(--oz-f-muted);
+}
+
+.oz-footer-links-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.oz-footer-links-inline button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--oz-f-dim);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.oz-footer-links-inline button:hover {
+  color: var(--oz-f-gold-soft);
+}
+
+/* --------------------------------------------------------------------------
+   4. Bottom Copyright & Payment Bar
+   -------------------------------------------------------------------------- */
+.oz-footer-bottom {
+  padding: 22px 0;
+}
+
+.oz-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.oz-bottom-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oz-bottom-left p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--oz-f-dim);
+}
+
+.oz-payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.oz-pay-pill {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--oz-f-border);
+  background: var(--oz-f-surface);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--oz-f-muted);
+}
+
+.oz-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.oz-bottom-switchers {
+  display: flex;
+  gap: 8px;
+}
+
+.oz-mini-switch {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-f-border);
+  background: var(--oz-f-surface);
+  color: var(--oz-f-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.oz-mini-switch strong {
+  color: var(--oz-f-text);
+}
+
+.oz-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-f-border-strong);
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--oz-f-gold-soft);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oz-top-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Legal Modal */
+.oz-legal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 1500;
+}
+
+.oz-legal-modal {
+  width: min(520px, 100%);
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--oz-f-surface);
+  border: 1px solid var(--oz-f-border-strong);
+}
+
+.oz-legal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.oz-legal-head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.oz-legal-head button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--oz-f-border);
+  background: transparent;
+  color: var(--oz-f-text);
+  cursor: pointer;
+}
+
+.oz-legal-body p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--oz-f-muted);
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1140px) {
+  .oz-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oz-main-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .oz-vip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .oz-trust-grid,
+  .oz-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .oz-vip-input-wrap {
+    flex-direction: column;
+  }
+
+  .oz-vip-card h3 {
+    font-size: 23px;
+  }
+}
+

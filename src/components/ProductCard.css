@@ -1,0 +1,812 @@
+/* ==========================================================================
+   OzimizStroy — Luxury Jewelry Storefront
+   ProductCard.css: 3D tilt jewelry card, radial gold spotlight, alloy swatches,
+   size pills, certificate overlay, list/grid modes, and dark/light theming.
+   ========================================================================== */
+
+.oz-card {
+  --oz-card-bg: #151310;
+  --oz-card-elevated: #1e1a16;
+  --oz-card-border: rgba(212, 175, 55, 0.18);
+  --oz-card-border-hover: rgba(212, 175, 55, 0.48);
+  --oz-card-text: #f7f3eb;
+  --oz-card-muted: #b8ae9c;
+  --oz-card-dim: #7f7667;
+  --oz-card-gold: #d4af37;
+  --oz-card-gold-soft: #f5df90;
+  --oz-spot-x: 50%;
+  --oz-spot-y: 50%;
+  --oz-metal-glow: rgba(212, 175, 55, 0.32);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background: linear-gradient(165deg, var(--oz-card-elevated) 0%, var(--oz-card-bg) 100%);
+  border: 1px solid var(--oz-card-border);
+  color: var(--oz-card-text);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: border-color 0.28s ease, box-shadow 0.32s ease;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+}
+
+.oz-card:hover {
+  border-color: var(--oz-card-border-hover);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55), 0 0 32px rgba(212, 175, 55, 0.12);
+}
+
+.oz-card--light {
+  --oz-card-bg: #ffffff;
+  --oz-card-elevated: #faf6ee;
+  --oz-card-border: rgba(162, 124, 30, 0.18);
+  --oz-card-border-hover: rgba(162, 124, 30, 0.48);
+  --oz-card-text: #1c1814;
+  --oz-card-muted: #5c5346;
+  --oz-card-dim: #8a7f6f;
+  --oz-card-gold: #b88b1d;
+  --oz-card-gold-soft: #8f6910;
+}
+
+.oz-card--light:hover {
+  box-shadow: 0 22px 48px rgba(32, 24, 12, 0.12), 0 0 24px rgba(184, 139, 29, 0.12);
+}
+
+/* Specular Radial Spotlight */
+.oz-card-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    360px circle at var(--oz-spot-x) var(--oz-spot-y),
+    rgba(247, 227, 156, 0.12),
+    transparent 62%
+  );
+  z-index: 1;
+}
+
+.oz-card:hover .oz-card-spotlight {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   1. Media / Jewelry Showcase Stage
+   -------------------------------------------------------------------------- */
+.oz-card-media {
+  position: relative;
+  height: 262px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(circle at 50% 48%, rgba(212, 175, 55, 0.1) 0%, transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0.18) 100%);
+  border-bottom: 1px solid var(--oz-card-border);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.oz-card--light .oz-card-media {
+  background: radial-gradient(circle at 50% 48%, rgba(212, 175, 55, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #fdfbf7 0%, #f3ece0 100%);
+}
+
+/* Badges */
+.oz-card-badges {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 72%;
+}
+
+.oz-card-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.oz-card-pill svg {
+  width: 11px;
+  height: 11px;
+}
+
+.oz-card-pill--gold {
+  background: linear-gradient(135deg, #f6e095 0%, #c99c25 100%);
+  color: #161209;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+}
+
+.oz-card-pill--sale {
+  background: rgba(226, 109, 92, 0.18);
+  border: 1px solid rgba(226, 109, 92, 0.5);
+  color: #ff9a8b;
+}
+
+.oz-card--light .oz-card-pill--sale {
+  color: #b83724;
+  background: rgba(226, 109, 92, 0.12);
+}
+
+.oz-card-pill--new {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--oz-card-border);
+  color: var(--oz-card-text);
+}
+
+/* Floating Quick Action Dock */
+.oz-card-dock {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.oz-dock-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-card-border);
+  background: rgba(16, 14, 12, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--oz-card-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.oz-card--light .oz-dock-btn {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.oz-dock-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.oz-dock-btn:hover {
+  border-color: var(--oz-card-gold);
+  color: var(--oz-card-gold-soft);
+  transform: scale(1.06);
+}
+
+.oz-dock-btn.is-wishlisted {
+  color: #eb5e55;
+  border-color: rgba(235, 94, 85, 0.55);
+  background: rgba(235, 94, 85, 0.14);
+}
+
+.oz-dock-btn.is-compared {
+  color: var(--oz-card-gold-soft);
+  border-color: var(--oz-card-gold);
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.oz-heart-burst {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #eb5e55;
+  pointer-events: none;
+}
+
+/* Center Stage Artwork */
+.oz-card-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.oz-stage-aura {
+  position: absolute;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--oz-metal-glow) 0%, transparent 72%);
+  filter: blur(12px);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  opacity: 0.7;
+}
+
+.oz-card:hover .oz-stage-aura {
+  transform: scale(1.18);
+  opacity: 1;
+}
+
+.oz-card-svg {
+  position: relative;
+  width: 185px;
+  height: 158px;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.45));
+  z-index: 2;
+}
+
+.oz-card-img {
+  position: relative;
+  max-width: 82%;
+  max-height: 164px;
+  object-fit: contain;
+  z-index: 2;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.oz-card:hover .oz-card-img {
+  transform: scale(1.06);
+}
+
+/* Stage Footer: Angle Dots & Assay Pill */
+.oz-stage-footer {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.oz-angle-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgba(15, 13, 11, 0.65);
+  border: 1px solid var(--oz-card-border);
+}
+
+.oz-card--light .oz-angle-tabs {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.oz-angle-dot {
+  padding: 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.oz-angle-dot span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--oz-card-dim);
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.oz-angle-dot.is-active span {
+  width: 18px;
+  background: var(--oz-card-gold);
+}
+
+.oz-cert-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--oz-card-border);
+  background: rgba(15, 13, 11, 0.68);
+  color: var(--oz-card-gold-soft);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.oz-card--light .oz-cert-trigger {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.oz-cert-trigger svg {
+  width: 13px;
+  height: 13px;
+}
+
+.oz-cert-trigger:hover,
+.oz-cert-trigger.is-open {
+  border-color: var(--oz-card-gold);
+  background: rgba(212, 175, 55, 0.18);
+}
+
+/* Certificate Overlay inside Media Stage */
+.oz-cert-overlay {
+  position: absolute;
+  inset: 12px;
+  z-index: 8;
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(18, 15, 12, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--oz-card-border-hover);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.oz-card--light .oz-cert-overlay {
+  background: rgba(255, 251, 244, 0.96);
+}
+
+.oz-cert-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--oz-card-gold-soft);
+}
+
+.oz-cert-head button {
+  border: 1px solid var(--oz-card-border);
+  background: transparent;
+  color: var(--oz-card-muted);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.oz-cert-code {
+  margin: 8px 0 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--oz-card-text);
+}
+
+.oz-cert-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--oz-card-muted);
+}
+
+.oz-cert-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--oz-card-dim);
+  padding-top: 8px;
+  border-top: 1px solid var(--oz-card-border);
+}
+
+/* --------------------------------------------------------------------------
+   2. Body, Specs, Swatches, Sizes & Pricing
+   -------------------------------------------------------------------------- */
+.oz-card-body {
+  position: relative;
+  z-index: 2;
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.oz-card-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.oz-card-cat {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: var(--oz-card-gold-soft);
+}
+
+.oz-card-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--oz-card-muted);
+}
+
+.oz-card-rating svg {
+  width: 13px;
+  height: 13px;
+  color: #f4c44e;
+}
+
+.oz-card-rating strong {
+  color: var(--oz-card-text);
+}
+
+.oz-card-title {
+  margin: 0;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: 18.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.oz-card-title button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.oz-card-title button:hover {
+  color: var(--oz-card-gold-soft);
+}
+
+/* Specs Strip */
+.oz-specs-strip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+}
+
+.oz-spec-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--oz-card-border);
+  font-size: 11.5px;
+  color: var(--oz-card-dim);
+  min-width: 0;
+}
+
+.oz-card--light .oz-spec-chip {
+  background: #f8f3ea;
+}
+
+.oz-spec-chip strong {
+  color: var(--oz-card-text);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Variants Row: Swatches & Sizes */
+.oz-variants-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--oz-card-border);
+}
+
+.oz-swatches,
+.oz-sizes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oz-var-label {
+  font-size: 11px;
+  color: var(--oz-card-muted);
+}
+
+.oz-swatch-list {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.oz-swatch-btn {
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+
+.oz-swatch-btn:hover {
+  transform: scale(1.1);
+}
+
+.oz-swatch-btn.is-active {
+  border-color: var(--oz-card-gold-soft);
+}
+
+.oz-swatch-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+.oz-size-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.oz-size-pill {
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 7px;
+  border: 1px solid var(--oz-card-border);
+  background: transparent;
+  color: var(--oz-card-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.oz-size-pill:hover {
+  border-color: var(--oz-card-gold);
+  color: var(--oz-card-text);
+}
+
+.oz-size-pill.is-active {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--oz-card-gold);
+  color: var(--oz-card-gold-soft);
+}
+
+/* Price & CTA Footer */
+.oz-card-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oz-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oz-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.oz-price-current {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--oz-card-text);
+}
+
+.oz-price-old {
+  font-size: 13px;
+  color: var(--oz-card-dim);
+  text-decoration: line-through;
+}
+
+.oz-installment-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--oz-card-muted);
+}
+
+.oz-installment-line strong {
+  color: var(--oz-card-gold-soft);
+}
+
+.oz-stock-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.oz-stock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.oz-stock-line--ok {
+  color: #6bd49c;
+}
+.oz-stock-line--ok .oz-stock-dot {
+  background: #6bd49c;
+}
+
+.oz-stock-line--low {
+  color: #f3b562;
+}
+.oz-stock-line--low .oz-stock-dot {
+  background: #f3b562;
+  box-shadow: 0 0 0 3px rgba(243, 181, 98, 0.22);
+}
+
+.oz-stock-line--order {
+  color: var(--oz-card-muted);
+}
+.oz-stock-line--order .oz-stock-dot {
+  background: var(--oz-card-dim);
+}
+
+.oz-card-cta-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oz-add-btn {
+  flex: 1;
+  height: 43px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f6e095 0%, #d4af37 55%, #b1841b 100%);
+  color: #161209;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.22);
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.oz-add-btn:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 12px 28px rgba(212, 175, 55, 0.34);
+}
+
+.oz-add-btn.is-added {
+  background: linear-gradient(135deg, #6fd8a2 0%, #3aa76d 100%);
+  color: #0b1911;
+}
+
+.oz-add-icon {
+  width: 17px;
+  height: 17px;
+  display: inline-flex;
+}
+
+.oz-add-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.oz-qty-stepper {
+  flex: 1;
+  height: 43px;
+  border-radius: 12px;
+  border: 1px solid var(--oz-card-gold);
+  background: rgba(212, 175, 55, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.oz-qty-stepper button {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: none;
+  background: rgba(212, 175, 55, 0.2);
+  color: var(--oz-card-text);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oz-qty-stepper span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--oz-card-gold-soft);
+}
+
+.oz-detail-btn {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  border: 1px solid var(--oz-card-border);
+  background: transparent;
+  color: var(--oz-card-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.oz-detail-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.oz-detail-btn:hover {
+  border-color: var(--oz-card-gold);
+  color: var(--oz-card-gold-soft);
+}
+
+/* --------------------------------------------------------------------------
+   3. Horizontal List View Mode
+   -------------------------------------------------------------------------- */
+.oz-card--list {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.oz-card--list .oz-card-media {
+  width: 280px;
+  height: auto;
+  min-height: 240px;
+  flex-shrink: 0;
+  border-bottom: none;
+  border-right: 1px solid var(--oz-card-border);
+}
+
+.oz-card--list .oz-card-body {
+  padding: 20px 22px;
+}
+
+.oz-card--list .oz-card-footer {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.oz-card--list .oz-card-cta-wrap {
+  min-width: 230px;
+}
+
+@media (max-width: 760px) {
+  .oz-card--list {
+    flex-direction: column;
+  }
+
+  .oz-card--list .oz-card-media {
+    width: 100%;
+    height: 240px;
+    border-right: none;
+    border-bottom: 1px solid var(--oz-card-border);
+  }
+
+  .oz-card--list .oz-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .oz-card--list .oz-card-cta-wrap {
+    min-width: 0;
+  }
+}
+

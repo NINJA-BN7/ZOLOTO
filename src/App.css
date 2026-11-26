@@ -1,0 +1,1205 @@
+/* ==========================================================================
+   OzimizStroy — Luxury Jewelry Storefront
+   App.css: Global typography, obsidian & champagne-gold design system,
+   hero showcase, bento collections, catalog filters, calculators, atelier,
+   reviews, drawers, modals, and responsive layouts.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #0b0a09;
+  color: #f7f3eb;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.oz-app {
+  --oz-a-bg: #0b0a09;
+  --oz-a-surface: #141210;
+  --oz-a-elevated: #1c1916;
+  --oz-a-border: rgba(212, 175, 55, 0.18);
+  --oz-a-border-strong: rgba(212, 175, 55, 0.44);
+  --oz-a-gold: #d4af37;
+  --oz-a-gold-soft: #f5df90;
+  --oz-a-text: #f7f3eb;
+  --oz-a-muted: #b5ab99;
+  --oz-a-dim: #7f7667;
+
+  min-height: 100vh;
+  background: var(--oz-a-bg);
+  color: var(--oz-a-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.oz-app--light {
+  --oz-a-bg: #faf7f2;
+  --oz-a-surface: #ffffff;
+  --oz-a-elevated: #f3ede2;
+  --oz-a-border: rgba(162, 124, 30, 0.2);
+  --oz-a-border-strong: rgba(162, 124, 30, 0.45);
+  --oz-a-gold: #b88b1d;
+  --oz-a-gold-soft: #8f6910;
+  --oz-a-text: #1c1814;
+  --oz-a-muted: #5c5346;
+  --oz-a-dim: #8a7f6f;
+}
+
+.oz-app button,
+.oz-app input,
+.oz-app select,
+.oz-app textarea {
+  font-family: inherit;
+}
+
+.oz-page-container {
+  width: min(1360px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.oz-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--oz-a-gold);
+  margin-bottom: 8px;
+}
+
+.oz-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.oz-section-head h2 {
+  margin: 0;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+}
+
+.oz-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--oz-a-gold-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Buttons */
+.oz-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #f6e095 0%, #d4af37 55%, #b1841b 100%);
+  color: #161209;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.24);
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.oz-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 14px 34px rgba(212, 175, 55, 0.36);
+}
+
+.oz-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--oz-a-border-strong);
+  background: rgba(212, 175, 55, 0.06);
+  color: var(--oz-a-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.oz-btn-ghost:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: var(--oz-a-gold);
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero Section
+   -------------------------------------------------------------------------- */
+.oz-hero {
+  position: relative;
+  padding: 64px 0 74px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--oz-a-border);
+}
+
+.oz-hero-glow {
+  position: absolute;
+  top: -120px;
+  right: 8%;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 68%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.oz-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.oz-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--oz-a-border-strong);
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--oz-a-gold-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 18px;
+}
+
+.oz-hero-copy h1 {
+  margin: 0 0 18px;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(36px, 4.8vw, 62px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.oz-hero-copy h1 span {
+  background: linear-gradient(135deg, #faebb4 0%, #d4af37 52%, #a87b15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.oz-hero-lead {
+  margin: 0 0 28px;
+  max-width: 580px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--oz-a-muted);
+}
+
+.oz-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.oz-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 520px;
+  padding-top: 22px;
+  border-top: 1px solid var(--oz-a-border);
+}
+
+.oz-hero-stats strong {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  color: var(--oz-a-gold-soft);
+}
+
+.oz-hero-stats span {
+  font-size: 12px;
+  color: var(--oz-a-dim);
+}
+
+/* Hero Spotlight Card */
+.oz-hero-showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.oz-showcase-orbit {
+  position: absolute;
+  inset: -14px;
+  border-radius: 32px;
+  border: 1px dashed rgba(212, 175, 55, 0.25);
+  pointer-events: none;
+}
+
+.oz-showcase-card {
+  width: 100%;
+  padding: 24px;
+  border-radius: 26px;
+  background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.16), transparent 62%),
+    var(--oz-a-surface);
+  border: 1px solid var(--oz-a-border-strong);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
+}
+
+.oz-showcase-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.oz-showcase-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f6e095, #d4af37);
+  color: #161209;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.oz-showcase-purity {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--oz-a-gold-soft);
+}
+
+.oz-showcase-gem {
+  height: 170px;
+  display: grid;
+  place-items: center;
+}
+
+.oz-gem-diamond {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #ffffff 0%, #f5dc8b 42%, #b88a1e 100%);
+  box-shadow: 0 0 44px rgba(212, 175, 55, 0.45), inset 0 2px 10px rgba(255, 255, 255, 0.8);
+}
+
+.oz-showcase-cat {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--oz-a-gold);
+  font-weight: 700;
+}
+
+.oz-showcase-info h3 {
+  margin: 6px 0 6px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+}
+
+.oz-showcase-info p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--oz-a-muted);
+}
+
+.oz-showcase-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--oz-a-border);
+}
+
+.oz-showcase-foot strong {
+  font-size: 20px;
+}
+
+.oz-showcase-foot button {
+  border: 1px solid var(--oz-a-border-strong);
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--oz-a-text);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.oz-showcase-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.oz-showcase-dots button {
+  width: 24px;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  background: var(--oz-a-border-strong);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.oz-showcase-dots button.is-active {
+  width: 44px;
+  background: var(--oz-a-gold);
+}
+
+/* --------------------------------------------------------------------------
+   2. Bento Collections
+   -------------------------------------------------------------------------- */
+.oz-bento-section {
+  padding: 64px 0;
+}
+
+.oz-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.oz-bento-card {
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--oz-a-border);
+  background: linear-gradient(160deg, var(--oz-a-elevated) 0%, var(--oz-a-surface) 100%);
+  color: var(--oz-a-text);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 205px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.oz-bento-card:hover {
+  border-color: var(--oz-a-gold);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+}
+
+.oz-bento-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--oz-a-gold-soft);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.oz-bento-card h3 {
+  margin: 14px 0 8px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+}
+
+.oz-bento-card p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--oz-a-muted);
+}
+
+.oz-bento-cta {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--oz-a-gold);
+}
+
+/* --------------------------------------------------------------------------
+   3. Catalog Section & Filters
+   -------------------------------------------------------------------------- */
+.oz-catalog-section {
+  padding: 24px 0 76px;
+}
+
+.oz-view-controls {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-a-border);
+  background: var(--oz-a-surface);
+}
+
+.oz-view-controls button {
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--oz-a-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.oz-view-controls button.is-active {
+  background: linear-gradient(135deg, #f6e095, #d4af37);
+  color: #161209;
+}
+
+.oz-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--oz-a-surface);
+  border: 1px solid var(--oz-a-border);
+  margin-bottom: 26px;
+}
+
+.oz-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oz-cat-tab {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--oz-a-border);
+  background: var(--oz-a-elevated);
+  color: var(--oz-a-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.oz-cat-tab.is-active {
+  background: linear-gradient(135deg, #f6e095, #d4af37);
+  border-color: transparent;
+  color: #161209;
+}
+
+.oz-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.oz-filter-controls select {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-a-border);
+  background: var(--oz-a-elevated);
+  color: var(--oz-a-text);
+  font-size: 13px;
+}
+
+.oz-price-slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-a-border);
+  background: var(--oz-a-elevated);
+  font-size: 12.5px;
+  color: var(--oz-a-muted);
+}
+
+.oz-price-slider input[type='range'] {
+  accent-color: #d4af37;
+}
+
+.oz-checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-a-border);
+  background: var(--oz-a-elevated);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.oz-checkbox-pill input {
+  accent-color: #d4af37;
+}
+
+.oz-active-search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--oz-a-border-strong);
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.oz-active-search-bar button {
+  border: none;
+  background: transparent;
+  color: var(--oz-a-gold-soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oz-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.oz-products-grid--list {
+  grid-template-columns: 1fr;
+}
+
+.oz-empty-catalog {
+  padding: 48px 24px;
+  text-align: center;
+  border-radius: 20px;
+  border: 1px dashed var(--oz-a-border-strong);
+  background: var(--oz-a-surface);
+}
+
+/* --------------------------------------------------------------------------
+   4. Installment & Ring Size Calculator
+   -------------------------------------------------------------------------- */
+.oz-calc-section {
+  padding: 64px 0;
+  border-top: 1px solid var(--oz-a-border);
+  border-bottom: 1px solid var(--oz-a-border);
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.04) 0%, transparent 100%);
+}
+
+.oz-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.oz-calc-card {
+  padding: 28px;
+  border-radius: 22px;
+  background: var(--oz-a-surface);
+  border: 1px solid var(--oz-a-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.oz-calc-card h3 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+}
+
+.oz-calc-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--oz-a-muted);
+  line-height: 1.55;
+}
+
+.oz-calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oz-calc-field input[type='range'] {
+  width: 100%;
+  accent-color: #d4af37;
+}
+
+.oz-calc-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--oz-a-muted);
+}
+
+.oz-calc-label-row strong {
+  color: var(--oz-a-gold-soft);
+}
+
+.oz-month-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.oz-month-pills button {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-a-border);
+  background: var(--oz-a-elevated);
+  color: var(--oz-a-muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oz-month-pills button.is-active {
+  background: linear-gradient(135deg, #f6e095, #d4af37);
+  border-color: transparent;
+  color: #161209;
+}
+
+.oz-calc-result {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--oz-a-border-strong);
+}
+
+.oz-calc-result strong {
+  font-size: 20px;
+  color: var(--oz-a-gold-soft);
+}
+
+.oz-ring-result-box {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--oz-a-elevated);
+  border: 1px solid var(--oz-a-border);
+}
+
+.oz-ring-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--oz-a-gold);
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--oz-a-gold-soft);
+  flex-shrink: 0;
+}
+
+.oz-ring-result-box h4 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Atelier & Reviews
+   -------------------------------------------------------------------------- */
+.oz-atelier-section,
+.oz-reviews-section {
+  padding: 64px 0;
+}
+
+.oz-atelier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.oz-atelier-card {
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--oz-a-surface);
+  border: 1px solid var(--oz-a-border);
+}
+
+.oz-step-num {
+  display: inline-block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--oz-a-gold);
+  margin-bottom: 10px;
+}
+
+.oz-atelier-card h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.oz-atelier-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--oz-a-muted);
+}
+
+.oz-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.oz-review-card {
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--oz-a-surface);
+  border: 1px solid var(--oz-a-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.oz-review-stars {
+  color: #f4c44e;
+  letter-spacing: 0.14em;
+}
+
+.oz-review-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--oz-a-text);
+}
+
+.oz-review-author strong {
+  display: block;
+  font-size: 14px;
+}
+
+.oz-review-author span {
+  font-size: 12px;
+  color: var(--oz-a-dim);
+}
+
+/* --------------------------------------------------------------------------
+   6. Drawers, Modals, Compare Tray & Toasts
+   -------------------------------------------------------------------------- */
+.oz-compare-tray {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1150;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--oz-a-surface);
+  border: 1px solid var(--oz-a-gold);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+.oz-compare-tray-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.oz-compare-tray-actions button {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #f6e095, #d4af37);
+  color: #161209;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oz-compare-tray-actions button.is-muted {
+  background: var(--oz-a-elevated);
+  color: var(--oz-a-muted);
+}
+
+.oz-drawer-backdrop,
+.oz-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 1400;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.oz-modal-backdrop {
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.oz-drawer {
+  width: min(440px, 95vw);
+  height: 100%;
+  background: var(--oz-a-surface);
+  border-left: 1px solid var(--oz-a-border-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.oz-drawer-head,
+.oz-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--oz-a-border);
+}
+
+.oz-modal-head {
+  padding: 0 0 12px;
+  margin-bottom: 14px;
+}
+
+.oz-drawer-head h3,
+.oz-modal h3 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+}
+
+.oz-drawer-head button,
+.oz-modal-head button {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--oz-a-border);
+  background: transparent;
+  color: var(--oz-a-text);
+  cursor: pointer;
+}
+
+.oz-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.oz-drawer-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--oz-a-muted);
+}
+
+.oz-cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oz-cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--oz-a-elevated);
+  border: 1px solid var(--oz-a-border);
+}
+
+.oz-cart-item-info h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.oz-cart-item-info span {
+  display: block;
+  font-size: 12px;
+  color: var(--oz-a-dim);
+  margin-bottom: 4px;
+}
+
+.oz-cart-item-info strong {
+  color: var(--oz-a-gold-soft);
+  font-size: 13.5px;
+}
+
+.oz-cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oz-cart-item-qty button {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--oz-a-border);
+  background: var(--oz-a-surface);
+  color: var(--oz-a-text);
+  cursor: pointer;
+}
+
+.oz-promo-form {
+  display: flex;
+  gap: 8px;
+}
+
+.oz-promo-form input,
+.oz-checkout-form input,
+.oz-auth-form input,
+.oz-auth-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-a-border);
+  background: var(--oz-a-elevated);
+  color: var(--oz-a-text);
+  font-size: 13.5px;
+}
+
+.oz-promo-form button {
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--oz-a-border-strong);
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--oz-a-gold-soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oz-gift-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--oz-a-muted);
+}
+
+.oz-gift-toggle input {
+  accent-color: #d4af37;
+}
+
+.oz-cart-summary {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--oz-a-elevated);
+  border: 1px solid var(--oz-a-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.oz-cart-summary > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.oz-cart-summary .is-discount {
+  color: #6bd49c;
+}
+
+.oz-cart-summary .is-total {
+  padding-top: 8px;
+  border-top: 1px solid var(--oz-a-border);
+  font-size: 16px;
+}
+
+.oz-checkout-form,
+.oz-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oz-checkout-ok {
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(82, 183, 136, 0.16);
+  border: 1px solid rgba(82, 183, 136, 0.4);
+  color: #7ee2b0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.oz-wish-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.oz-mini-gold-btn {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #f6e095, #d4af37);
+  color: #161209;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oz-mini-del-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--oz-a-border);
+  background: transparent;
+  color: var(--oz-a-muted);
+  cursor: pointer;
+}
+
+.oz-modal {
+  width: min(560px, 100%);
+  padding: 24px;
+  border-radius: 22px;
+  background: var(--oz-a-surface);
+  border: 1px solid var(--oz-a-border-strong);
+}
+
+.oz-modal--wide {
+  width: min(820px, 100%);
+}
+
+.oz-modal-note {
+  margin: 8px 0 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--oz-a-muted);
+}
+
+.oz-modal-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.oz-modal-specs > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--oz-a-elevated);
+  border: 1px solid var(--oz-a-border);
+  font-size: 12.5px;
+}
+
+.oz-modal-specs span {
+  display: block;
+  color: var(--oz-a-dim);
+  margin-bottom: 2px;
+}
+
+.oz-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--oz-a-border);
+}
+
+.oz-modal-price strong {
+  display: block;
+  font-size: 20px;
+}
+
+.oz-modal-price span {
+  font-size: 12px;
+  color: var(--oz-a-gold-soft);
+}
+
+.oz-compare-table-wrap {
+  overflow-x: auto;
+}
+
+.oz-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.oz-compare-table th,
+.oz-compare-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--oz-a-border);
+}
+
+.oz-compare-table th {
+  color: var(--oz-a-gold-soft);
+}
+
+/* Toast Stack */
+.oz-toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1600;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oz-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--oz-a-surface);
+  border: 1px solid var(--oz-a-gold);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+}
+
+.oz-toast span {
+  color: var(--oz-a-gold);
+}
+
+.oz-toast p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1140px) {
+  .oz-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oz-bento-grid,
+  .oz-atelier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .oz-hero-grid,
+  .oz-calc-grid,
+  .oz-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .oz-products-grid,
+  .oz-bento-grid,
+  .oz-atelier-grid,
+  .oz-modal-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .oz-hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
